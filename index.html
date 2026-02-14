@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Mom 🌸 | My Heart & Home</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Parisienne&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        :root {
+            --romance: #be185d;
+            --gold: #fbbf24;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: #0a0a0c;
+            color: #f1f5f9;
+            overflow-x: hidden;
+            margin: 0;
+            scroll-behavior: smooth;
+        }
+        .cursive { font-family: 'Dancing Script', cursive; }
+        .elegant { font-family: 'Parisienne', cursive; }
+        
+        #star-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at center, #2e1065 0%, #020617 100%);
+        }
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle var(--duration) infinite ease-in-out;
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        .falling-item {
+            position: fixed;
+            top: -10vh;
+            pointer-events: none;
+            z-index: 100;
+            animation: fallDown var(--duration) linear forwards;
+        }
+        @keyframes fallDown {
+            0% { transform: translateY(0vh) translateX(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(110vh) translateX(var(--sway)) rotate(720deg); opacity: 0; }
+        }
+
+        .glass-ultra {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .image-glow {
+            position: relative;
+            padding: 12px;
+            background: linear-gradient(45deg, #db2777, #7c3aed, #fbbf24, #db2777);
+            background-size: 300% 300%;
+            animation: moveGradient 6s ease infinite;
+            border-radius: 50%;
+        }
+        @keyframes moveGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        #splash-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            background: #020617;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 1.2s cubic-bezier(0.7, 0, 0.3, 1);
+        }
+        .btn-romantic {
+            background: linear-gradient(45deg, #db2777, #7c3aed);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .btn-romantic:hover {
+            transform: scale(1.1) translateY(-5px);
+            box-shadow: 0 15px 30px rgba(219, 39, 119, 0.4);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="star-container"></div>
+
+    <div id="splash-screen">
+        <div class="text-center px-6">
+            <div class="mb-8 relative inline-block">
+                <i class="fas fa-heart text-pink-600 text-7xl animate-pulse"></i>
+            </div>
+            <h2 class="elegant text-5xl md:text-6xl text-white mb-6">A tribute to the heart of our home...</h2>
+            <button onclick="startExperience()" class="btn-romantic text-white font-bold px-12 py-5 rounded-full tracking-tighter text-lg">
+                MESSAGE FOR MOM
+            </button>
+        </div>
+    </div>
+
+    <audio id="bg-music" loop>
+        <source src="me.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="main-content" class="opacity-0 transition-opacity duration-1000">
+
+        <section class="min-h-screen flex flex-col items-center justify-center pt-24 px-6 relative">
+            <div class="image-glow mb-12 shadow-[0_0_60px_rgba(219,39,119,0.4)]">
+                <div class="w-56 h-56 md:w-72 md:h-72 rounded-full overflow-hidden border-4 border-white/20">
+                    <img src="mum.jpg" alt="Mom" class="w-full h-full object-cover">
+                </div>
+            </div>
+            <div class="text-center z-20">
+                <h1 class="cursive text-6xl md:text-8xl text-transparent bg-clip-text bg-gradient-to-r from-pink-300 to-yellow-200 mb-6 font-bold">
+                    To My Dearest Mom 🌸
+                </h1>
+                <p class="elegant text-2xl md:text-3xl text-slate-300 italic">
+                    "Everything I am, or hope to be, I owe to you."
+                </p>
+            </div>
+        </section>
+
+        <section class="py-24 px-6">
+            <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+                <div class="order-2 md:order-1">
+                    <div class="glass-ultra p-10 rounded-[3rem] border-pink-500/20">
+                        <h3 class="elegant text-4xl text-pink-400 mb-8">A Poem For Mom</h3>
+                        <div class="space-y-6 text-slate-300 text-xl leading-relaxed italic">  
+                            <p class="fade-line">A love that's patient, deep, and true,</p>  
+                            <p class="fade-line">That’s the love I find in you.</p>  
+                            <p class="fade-line">You held my hand before I could walk,</p>  
+                            <p class="fade-line">And understood me before I could talk.</p>  
+                            <p class="fade-line">Through every storm, you were my calm,</p>  
+                            <p class="fade-line">A healing word, a soothing balm.</p>  
+                            <p class="fade-line">You’ve given so much, with a heart so wide,</p>  
+                            <p class="fade-line">My greatest teacher and my lifelong guide.</p>  
+                            <p class="fade-line">If the world had more hearts just like yours,</p>  
+                            <p class="fade-line">There'd be no more sadness, only open doors.</p>  
+                            <p class="fade-line mt-6 font-bold text-pink-500">I love you always.</p>  
+                        </div>
+                    </div>
+                </div>
+                <div class="order-1 md:order-2">
+                    <img src="mum2.jpg" class="rounded-[3rem] shadow-2xl border border-white/10 w-full h-full object-cover">
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 px-6">
+            <div class="max-w-3xl mx-auto glass-ultra p-12 rounded-[4rem] text-center border-white/5 relative">
+                <div class="absolute -top-6 left-1/2 -translate-x-1/2 bg-pink-700 px-6 py-2 rounded-full text-xs font-black tracking-widest">A HEARTFELT NOTE</div>
+                <div id="love-letter" class="text-xl md:text-2xl text-slate-200 leading-relaxed font-light">
+                    <p class="mb-8">Mom, thank you for being the foundation of our family. Your strength inspires me every day, and your kindness is the light that leads me home. I may not say it enough, but I am so incredibly grateful for everything you do for us.</p>
+                    <p class="cursive text-3xl text-pink-400">You are my hero, my first friend, and my whole world.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="min-h-screen flex flex-col items-center justify-center py-32 px-6 text-center">
+            <div id="valentine-reveal" class="z-20">
+                <button onclick="revealValentine(this)" class="btn-romantic text-white font-bold px-16 py-8 rounded-full text-xl shadow-[0_0_50px_rgba(219,39,119,0.3)]">
+                    Tap for a surprise! ✨
+                </button>
+            </div>
+            
+            <div id="final-message" class="hidden opacity-0 transition-all duration-1000 scale-90 z-20">
+                <h2 class="elegant text-6xl md:text-9xl text-transparent bg-clip-text bg-gradient-to-r from-pink-400 to-yellow-400 mb-8 glow-text">
+                    Happy Valentine's Day! ❤️
+                </h2>
+                <p class="cursive text-4xl md:text-5xl text-white">To the World's Best Mom.</p>
+            </div>
+        </section>
+
+        <footer class="py-20 text-center border-t border-white/5">
+            <p class="text-[10px] uppercase tracking-[0.6em] text-slate-500">Created with love for Mom</p>
+        </footer>
+    </div>
+
+    <script>
+        function initStars() {
+            const container = document.getElementById('star-container');
+            for(let i = 0; i < 150; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                const size = Math.random() * 2.5 + 'px';
+                star.style.width = size; star.style.height = size;
+                star.style.top = Math.random() * 100 + '%';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.setProperty('--duration', Math.random() * 3 + 2 + 's');
+                container.appendChild(star);
+            }
+        }
+
+        function createFallingItem() {
+            const icons = ['fa-heart', 'fa-sun', 'fa-seedling', 'fa-leaf'];
+            const colors = ['#f472b6', '#fbbf24', '#fca5a5', '#d8b4fe'];
+            const el = document.createElement('i');
+            el.className = `fas ${icons[Math.floor(Math.random() * icons.length)]} falling-item`;
+            el.style.left = Math.random() * 100 + 'vw';
+            el.style.fontSize = Math.random() * 20 + 15 + 'px';
+            el.style.color = colors[Math.floor(Math.random() * colors.length)];
+            el.style.setProperty('--duration', Math.random() * 2 + 3 + 's');
+            el.style.setProperty('--sway', (Math.random() * 300 - 150) + 'px');
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 6000);
+        }
+
+        function startExperience() {
+            const splash = document.getElementById('splash-screen');
+            const main = document.getElementById('main-content');
+            splash.style.opacity = '0';
+            setTimeout(() => {
+                splash.style.display = 'none';
+                main.classList.remove('opacity-0');
+                document.getElementById('bg-music').play().catch(e => {});
+                setInterval(createFallingItem, 400);
+                revealLines();
+            }, 1200);
+        }
+
+        function revealLines() {
+            const lines = document.querySelectorAll('.fade-line');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if(entry.isIntersecting) {
+                        entry.target.style.opacity = "1";
+                        entry.target.style.transform = "translateY(0)";
+                        entry.target.style.transition = "all 1s ease-out";
+                    }
+                });
+            });
+            lines.forEach(line => {
+                line.style.opacity = "0";
+                line.style.transform = "translateY(30px)";
+                observer.observe(line);
+            });
+        }
+
+        function revealValentine(btn) {
+            btn.style.opacity = '0';
+            setTimeout(() => {
+                const final = document.getElementById('final-message');
+                final.classList.remove('hidden');
+                setTimeout(() => {
+                    final.classList.add('opacity-100', 'scale-100');
+                    setInterval(createFallingItem, 100);
+                }, 100);
+            }, 600);
+        }
+        window.onload = initStars;
+    </script>
+</body>
+</html>
